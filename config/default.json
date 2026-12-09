@@ -1,0 +1,7 @@
+{
+  "limits": {"min_volts": 1.8, "max_volts": 5.0, "max_amps": 0.32767},
+  "confirm_volts": 3.3,
+  "confirm_amps": 0.1,
+  "audit_path": "audit.jsonl",
+  "auto_safe_on_fault": true
+}

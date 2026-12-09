@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glasgow-mcp"
+version = "0.1.0"
+description = "MCP server for safe LLM control of the Glasgow Embedded Explorer"
+readme = "README.md"
+license = {text = "0BSD OR Apache-2.0"}
+requires-python = ">=3.13,<4"
+# Pinned to mcp v1: in 2.x FastMCP was renamed (MCPServer) and the API
+# changed; v0.1 targets the widely-deployed v1 surface.
+dependencies = [
+    "mcp>=1.2,<2",
+]
+
+[project.scripts]
+glasgow-mcp = "glasgow_mcp.server:main"
+
+# NOTE: the `glasgow` package itself is NOT a pip dependency here — it is
+# installed separately from an upstream checkout (see README / SKILL.md):
+#   uv pip install ./glasgow/software
+# It must be present in the same environment as glasgow-mcp.
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glasgow_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

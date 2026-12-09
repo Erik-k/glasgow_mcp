@@ -1,0 +1,8 @@
+glasgow-main/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+audit.jsonl
+supply_state.json
+tools/
